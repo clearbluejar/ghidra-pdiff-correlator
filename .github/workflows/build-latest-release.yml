@@ -17,12 +17,12 @@ jobs:
     steps:
       - name: Get Latest Ghidra Version
         id: get_ghidra_ver
-        uses: pozetroninc/github-action-get-latest-release@v0.6.0
+        uses: pozetroninc/github-action-get-latest-release@v0.8.0
         with:
           repository: NationalSecurityAgency/ghidra
           excludes: prerelease, draft
       - id: self
-        uses: pozetroninc/github-action-get-latest-release@v0.6.0
+        uses: pozetroninc/github-action-get-latest-release@v0.8.0
         with:
           repository: ${{ github.repository }}
         continue-on-error: true
@@ -59,7 +59,7 @@ jobs:
           gradle -PGHIDRA_INSTALL_DIR=$GHIDRA_INSTALL_DIR
 
       - name: Release on GitHub
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           files: ./PdiffCorrelator/dist/*
           tag_name: "PdiffCorrelator-${{ needs.check-release.outputs.ghidra-latest-ver }}"
