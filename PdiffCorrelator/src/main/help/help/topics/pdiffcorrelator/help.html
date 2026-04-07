@@ -1,0 +1,54 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<HTML>
+  <HEAD>
+    <META http-equiv="Content-Type" content="text/html; charset=windows-1252">
+    <TITLE>PDiff Correlator</TITLE>
+    <LINK rel="stylesheet" type="text/css" href="help/shared/DefaultStyle.css">
+  </HEAD>
+
+  <BODY>
+    <H1><a name="PdiffCorrelator"></a>PDiff Correlator</H1>
+
+    <P>The PDiff Correlator computes a per-basic-block mnemonic similarity score between
+    matched functions in Ghidra's Version Tracking. It is designed for patch diffing workflows
+    where you need a correlator-independent measure of how structurally similar two functions are.</P>
+
+    <H2>How It Works</H2>
+
+    <P>For each function, the correlator:</P>
+    <ol>
+      <li>Splits the function into basic blocks</li>
+      <li>Hashes the mnemonics within each block (sorted to tolerate compiler reordering)</li>
+      <li>Combines per-block hashes into a function fingerprint</li>
+      <li>Compares fingerprints via sorted-merge counting</li>
+    </ol>
+
+    <P>The final similarity score is a weighted combination:</P>
+    <ul>
+      <li><b>95% mnemonic block-hash similarity</b> &mdash; structural comparison</li>
+      <li><b>5% stack frame size similarity</b> &mdash; detects local variable allocation differences</li>
+    </ul>
+
+    <H2>Options</H2>
+
+    <table border="1">
+      <tr><th>Option</th><th>Default</th><th>Description</th></tr>
+      <tr><td>Minimum similarity threshold</td><td>0.0</td><td>Only create matches above this score</td></tr>
+      <tr><td>Minimum confidence threshold</td><td>0.0</td><td>Filter by confidence (10.0 = names match, 1.0 = don't)</td></tr>
+      <tr><td>Symbol names must match</td><td>false</td><td>Require matching symbol names</td></tr>
+      <tr><td>Ignore undefined symbols</td><td>true</td><td>Skip FUN_ prefixed functions</td></tr>
+      <tr><td>Only match accepted matches</td><td>true</td><td>Only score previously accepted match pairs</td></tr>
+    </table>
+
+    <H2>Recommended Workflow</H2>
+
+    <ol>
+      <li>Run built-in correlators first (Exact, Symbol Name, etc.)</li>
+      <li>Accept the matches you want to analyze</li>
+      <li>Run <b>PDiff Basic Block Mnemonic Match</b> with "Only match accepted matches" enabled</li>
+      <li>Sort by Similarity score to find the most/least similar function pairs</li>
+    </ol>
+
+  </BODY>
+</HTML>
