@@ -13,7 +13,7 @@ jobs:
       ghidra-repo-release: ${{ steps.get_ghidra_ver.outputs.release }}
       ghidra-latest-ver: ${{ steps.format_ghidra_ver.outputs.ghidra_ver }}
       self-release: ${{ steps.self.outputs.release }}
-      already-exists: ${{ contains( steps.format_ghidra_ver.outputs.ghidra_ver, steps.self.outputs.release) }}
+      already-exists: ${{ steps.self.outputs.release != '' && contains( steps.format_ghidra_ver.outputs.ghidra_ver, steps.self.outputs.release) }}
     steps:
       - name: Get Latest Ghidra Version
         id: get_ghidra_ver
