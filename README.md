@@ -38,10 +38,13 @@ For each function pair the correlator:
 ### Recommended Workflow
 
 1. Open a Version Tracking session
-2. Run built-in correlators first (Exact Symbol Name, Exact Function Instructions, etc.)
+2. Run **Automatic Version Tracking** (runs all built-in correlators)
 3. Accept the matches you want to analyze further
-4. Run **PDiff Basic Block Mnemonic Match** with "Only match accepted matches" enabled
-5. Sort by the Similarity score to find the most/least changed functions
+4. Open the correlator selection dialog and select **PDiff Basic Block Mnemonic Match**
+5. Run it with "Only match accepted matches" enabled
+6. Sort by the Similarity score to find the most/least changed functions
+
+> **Note:** This correlator does not run as part of Automatic Version Tracking. Ghidra's auto-VT runs a hardcoded list of built-in correlators that extensions cannot hook into. You need to run it manually as a second step after auto-VT completes.
 
 ### Options
 
@@ -70,6 +73,14 @@ Ghidra's built-in correlators produce similarity scores that reflect each correl
 This correlator provides an objective structural similarity metric based on what the functions actually do at the basic-block level -- useful for prioritizing which matches to review when patch diffing.
 
 See also: [NationalSecurityAgency/ghidra#5859](https://github.com/NationalSecurityAgency/ghidra/issues/5859)
+
+## Upstream PR
+
+There is an open PR to integrate this directly into Ghidra core: [NationalSecurityAgency/ghidra#9107](https://github.com/NationalSecurityAgency/ghidra/pull/9107)
+
+The core PR goes further than this plugin can -- it adds a dedicated PDiff Similarity column to the match table, persists scores in the database (computed once, not on every render), adds a similarity range filter, and a best-match deduplication filter across correlators. The score also auto-computes when any correlator creates a match, and backfills on session open for existing sessions.
+
+This plugin is the "works with stock Ghidra" version. The PR is the full integrated experience.
 
 ## License
 
